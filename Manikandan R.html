@@ -1,0 +1,529 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Manikandan R</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: messages in motion. A hero with packets flowing across channel lanes, then work "spans" on a coloured trace rail; each project owns one channel colour. */
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #121a2a;
+  --muted: #5a6479;
+  --line: #dce3ef;
+  --teal: #0e9f90;
+  --blue: #2c74f0;
+  --violet: #6f52f5;
+  --coral: #ee4b57;
+  --amber: #e3940b;
+  --glow: rgba(44, 116, 240, 0.14);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0f1d; --surface: #111a2d; --ink: #e9eef8; --muted: #98a3bb; --line: #222d46;
+    --teal: #2dd4bf; --blue: #5d9cff; --violet: #9d88ff; --coral: #ff6b74; --amber: #ffb547;
+    --glow: rgba(93, 156, 255, 0.18);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f1d; --surface: #111a2d; --ink: #e9eef8; --muted: #98a3bb; --line: #222d46;
+  --teal: #2dd4bf; --blue: #5d9cff; --violet: #9d88ff; --coral: #ff6b74; --amber: #ffb547;
+  --glow: rgba(93, 156, 255, 0.18);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 960px; margin: 0 auto; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.mono { font-family: var(--f-mono); }
+.eyebrow {
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); display: flex; align-items: center; gap: 10px;
+}
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.dots i:nth-child(1) { background: var(--teal); }
+.dots i:nth-child(2) { background: var(--amber); }
+.dots i:nth-child(3) { background: var(--coral); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+  padding-bottom: 56px;
+  background:
+    radial-gradient(600px 320px at 12% 0%, color-mix(in srgb, var(--teal) 18%, transparent), transparent 70%),
+    radial-gradient(520px 300px at 92% 18%, color-mix(in srgb, var(--coral) 16%, transparent), transparent 70%),
+    radial-gradient(480px 280px at 60% 100%, color-mix(in srgb, var(--amber) 14%, transparent), transparent 70%),
+    var(--bg);
+}
+#lanes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.55; }
+.hero .wrap { position: relative; display: grid; gap: 28px; }
+.top { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 18px; font-size: 14px; font-weight: 500; }
+.top a { color: var(--ink); text-decoration: none; padding: 4px 2px; border-bottom: 2px solid transparent; transition: border-color .2s; }
+.top a:hover { border-color: var(--coral); }
+
+.hero h1 {
+  font-size: clamp(48px, 10vw, 96px); font-weight: 800; line-height: 0.95; letter-spacing: -0.025em;
+  display: flex; flex-wrap: wrap; gap: 0 0.22em;
+}
+.hero h1 span {
+  background: linear-gradient(100deg, var(--teal), var(--blue) 30%, var(--violet) 55%, var(--coral) 80%, var(--amber));
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: rise .9s cubic-bezier(.2,.8,.2,1) both, shimmer 9s ease-in-out infinite;
+}
+.hero h1 span:nth-child(2) { animation-delay: .12s, 0s; }
+.role { display: flex; flex-wrap: wrap; gap: 8px; animation: rise .9s .25s cubic-bezier(.2,.8,.2,1) both; }
+.pill {
+  font-family: var(--f-mono); font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 500;
+  color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+}
+.thesis { font-size: clamp(17px, 2.2vw, 20px); max-width: 60ch; animation: rise .9s .38s cubic-bezier(.2,.8,.2,1) both; }
+.thesis strong { font-weight: 600; }
+
+/* Request trace */
+.trace {
+  margin: 0; background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 18px;
+  display: grid; gap: 16px; min-width: 0;
+  box-shadow: 0 20px 50px -30px var(--glow);
+  animation: rise .9s .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.trace-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.trace-head .ok { color: var(--teal); }
+.track { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal), var(--blue) 33%, var(--amber) 66%, var(--line) 66%); }
+.packet {
+  position: absolute; top: 50%; width: 16px; height: 16px; margin-top: -8px; margin-left: -8px; border-radius: 50%;
+  background: var(--surface); border: 4px solid var(--blue);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 20%, transparent);
+  animation: travel 4.2s cubic-bezier(.45,0,.3,1) infinite;
+}
+.hops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hop { display: grid; gap: 2px; min-width: 0; align-content: start; }
+.hop b { font-family: var(--f-mono); font-weight: 500; font-size: 14px; color: var(--c); }
+.hop span { font-size: 13px; color: var(--muted); }
+.hit {
+  justify-self: start; margin-top: 4px; font-family: var(--f-mono); font-size: 11px; font-weight: 500;
+  color: #fff; background: var(--amber); padding: 1px 8px; border-radius: 4px;
+  animation: pop 4.2s ease-in-out infinite;
+}
+.hop.skipped b, .hop.skipped span { opacity: 0.5; text-decoration: line-through; }
+.trace-foot { font-size: 14px; color: var(--muted); }
+.trace-foot strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Numbers ---------- */
+main { display: grid; gap: 80px; padding-block: 56px 72px; }
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.num {
+  position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px; display: grid; gap: 4px; transition: transform .25s, box-shadow .25s;
+}
+.num::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--c); }
+.num:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -18px var(--c); }
+.num b { font-family: var(--f-display); font-size: clamp(30px, 4.5vw, 40px); font-weight: 800; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
+.num span { font-size: 13px; color: var(--muted); }
+
+/* ---------- Sections ---------- */
+section { display: grid; gap: 26px; }
+section > h2 { font-size: clamp(30px, 5vw, 42px); font-weight: 700; letter-spacing: -0.015em; }
+
+/* Work spans */
+.spans { display: grid; gap: 22px; position: relative; padding-left: 30px; }
+.spans::before {
+  content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px;
+  background: linear-gradient(var(--coral), var(--blue), var(--teal));
+}
+.span {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px; display: grid; gap: 12px;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
+}
+.span::before {
+  content: ""; position: absolute; left: -31px; top: 26px; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 0 5px var(--bg), 0 0 0 8px color-mix(in srgb, var(--c) 35%, transparent);
+}
+.span:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 55%, var(--line)); box-shadow: 0 24px 40px -28px var(--c); }
+.span-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.span h3 { font-size: clamp(21px, 3vw, 26px); font-weight: 700; }
+.span .lede { max-width: 64ch; color: var(--muted); }
+.span ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 72ch; }
+.span li::marker { color: var(--c); }
+.result {
+  justify-self: start; font-size: 14px; font-weight: 500;
+  background: color-mix(in srgb, var(--c) 12%, var(--surface)); padding: 6px 12px; border-radius: 8px;
+}
+.result b { color: var(--c); font-family: var(--f-mono); font-weight: 600; margin-right: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--line); padding: 2px 9px; border-radius: 6px; color: var(--muted); background: var(--bg); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.skill {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+  display: grid; gap: 10px; align-content: start; transition: transform .25s, border-color .25s;
+}
+.skill:hover { transform: translateY(-3px); border-color: var(--c); }
+.skill h3 { font-family: var(--f-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c); display: flex; align-items: center; gap: 8px; }
+.skill h3::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 13px; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 11%, var(--surface)); color: var(--ink);
+  transition: background .2s, color .2s;
+}
+.tag:hover { background: var(--c); color: var(--surface); }
+
+/* Credentials */
+.creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cred {
+  position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px; display: grid; gap: 4px; align-content: start;
+}
+.cred::before {
+  content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%);
+}
+.cred .k { font-family: var(--f-mono); font-size: 12px; color: var(--c); }
+.cred b { font-weight: 600; font-size: 17px; }
+.cred .sub { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+
+/* Contact */
+.contact {
+  position: relative; overflow: hidden; border-radius: 20px; padding: clamp(24px, 4vw, 40px);
+  background: linear-gradient(120deg, var(--teal), var(--blue) 45%, var(--violet));
+  color: #fff; display: grid; gap: 18px;
+}
+.contact::after {
+  content: ""; position: absolute; right: -80px; bottom: -120px; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.25), transparent 65%);
+  animation: drift 10s ease-in-out infinite alternate;
+}
+.contact .eyebrow { color: rgba(255,255,255,.8); }
+.contact h2 { font-size: clamp(26px, 4.4vw, 38px); position: relative; }
+.contact-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.email { font-family: var(--f-mono); font-size: 17px; user-select: all; overflow-wrap: anywhere; }
+.contact a { color: #fff; font-weight: 500; }
+button {
+  font: 600 14px var(--f-body); color: #13203a; background: #fff; border: 0;
+  padding: 9px 16px; border-radius: 8px; cursor: pointer; transition: transform .15s;
+}
+button:hover { transform: translateY(-2px); }
+.copied { font-family: var(--f-mono); font-size: 12px; }
+footer { font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding-bottom: 40px; }
+
+/* Scroll-linked entrance where supported; content is fully visible without it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes lift { from { opacity: .35; transform: translateY(28px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes travel {
+  0% { left: 0%; border-color: var(--teal); }
+  30% { left: 33%; border-color: var(--blue); }
+  60%, 100% { left: 66%; border-color: var(--amber); }
+}
+@keyframes pop { 0%, 55% { transform: scale(1); } 62% { transform: scale(1.25); } 70%, 100% { transform: scale(1); } }
+@keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-60px, -30px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .packet { left: 66%; border-color: var(--amber); }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 760px) {
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .creds { grid-template-columns: minmax(0, 1fr); }
+  .hops { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+}
+@media (max-width: 460px) {
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  .spans { padding-left: 24px; }
+  .span::before { left: -25px; }
+  .span { padding: 18px; }
+  main { gap: 64px; }
+}
+</style>
+
+<header class="hero gutter">
+  <canvas id="lanes" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav class="top" aria-label="Sections and profiles">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="https://github.com/Manikandan2005/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/manikandan0701" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="eyebrow"><span class="dots"><i></i><i></i><i></i></span>Software Engineer · Backend</div>
+    <h1><span>Manikandan</span><span>R</span></h1>
+    <div class="role">
+      <span class="pill" style="--c: var(--teal)">Node.js</span>
+      <span class="pill" style="--c: var(--blue)">TypeScript</span>
+      <span class="pill" style="--c: var(--violet)">NestJS</span>
+      <span class="pill" style="--c: var(--amber)">AWS</span>
+      <span class="pill" style="--c: var(--coral)">Redis Pub/Sub</span>
+    </div>
+    <p class="thesis">I build backend services that stay fast under enterprise load: <strong>REST APIs, microservices over Redis Pub/Sub, OAuth 2.0 security and caching layers</strong> for platforms used by Saudi government entities.</p>
+
+    <figure class="trace" aria-label="How a cached request skips the SAP round-trip">
+      <div class="trace-head"><span>GET /api/suppliers · request trace</span><span class="ok">200 OK · served from cache</span></div>
+      <div class="track"><span class="packet"></span></div>
+      <div class="hops">
+        <div class="hop" style="--c: var(--teal)"><b>Angular client</b><span>NgRx store checked first</span></div>
+        <div class="hop" style="--c: var(--blue)"><b>NestJS API</b><span>OAuth 2.0 token validated</span></div>
+        <div class="hop" style="--c: var(--amber)"><b>CacheService</b><span>24h TTL</span><span class="hit">CACHE HIT</span></div>
+        <div class="hop skipped" style="--c: var(--muted)"><b>SAP OData</b><span>round-trip skipped</span></div>
+      </div>
+      <figcaption class="trace-foot">The caching design I built for the SIDF platform: <strong>40–60% fewer API calls</strong> for 500+ enterprise users.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="gutter">
+  <div class="wrap" style="display: grid; gap: inherit;">
+    <div class="numbers reveal" role="list">
+      <div class="num" role="listitem" style="--c: var(--teal)"><b data-count="4" data-fmt="{0}+">4+</b><span>years at Kaar Technologies</span></div>
+      <div class="num" role="listitem" style="--c: var(--blue)"><b data-count="15" data-fmt="{0}+">15+</b><span>REST APIs shipped</span></div>
+      <div class="num" role="listitem" style="--c: var(--amber)"><b data-count="40,60" data-fmt="{0}–{1}%">40–60%</b><span>fewer API calls via caching</span></div>
+      <div class="num" role="listitem" style="--c: var(--coral)"><b data-count="500" data-fmt="{0}+">500+</b><span>enterprise users served</span></div>
+    </div>
+
+    <section id="work">
+      <div class="eyebrow"><span class="dots"><i></i><i></i><i></i></span>Selected work · Kaar Technologies, Oct 2022 – present</div>
+      <h2>Systems I've built</h2>
+      <div class="spans">
+        <article class="span reveal" style="--c: var(--coral)">
+          <div class="span-meta"><span class="pill" style="--c: var(--coral)">Saudi Industrial Development Fund</span><span class="pill" style="--c: var(--muted)">On-site, Saudi Arabia</span></div>
+          <h3>Two-layer caching for an SAP-backed platform</h3>
+          <p class="lede">Every screen pulled from SAP OData, so pages were slow and the backend kept repeating the same calls.</p>
+          <ul>
+            <li>Designed a server cache with NestJS CacheModule and a custom CacheService (24-hour TTL), backed by a client cache in NgRx Store.</li>
+            <li>Built cache invalidation with an <span class="mono">isFromSource</span> flag so fresh data loads on demand when business records change.</li>
+            <li>Secured the APIs with OAuth 2.0 and applied a loaded-guard pattern across 51 feature modules and 200+ entity types.</li>
+          </ul>
+          <p class="result"><b>Result</b>40–60% fewer API calls for 500+ users</p>
+          <div class="chips"><span class="chip">NestJS</span><span class="chip">OAuth 2.0</span><span class="chip">SAP OData</span><span class="chip">NgRx</span><span class="chip">Angular</span></div>
+        </article>
+
+        <article class="span reveal" style="--c: var(--blue)">
+          <div class="span-meta"><span class="pill" style="--c: var(--blue)">Enterprise product</span><span class="pill" style="--c: var(--muted)">Microservices</span></div>
+          <h3>Board Management Platform</h3>
+          <p class="lede">A platform for scheduling board meetings, tracking minutes and running resolution votes.</p>
+          <ul>
+            <li>Built backend services deployed independently and communicating over REST and Redis Pub/Sub, with Redis-based session management.</li>
+            <li>Integrated Microsoft Teams through the Microsoft Graph API to automate meeting scheduling.</li>
+            <li>Designed the PostgreSQL schema and worked from requirements through deployment and post-release monitoring.</li>
+          </ul>
+          <p class="result"><b>Result</b>15+ REST APIs powering core workflows</p>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Redis Pub/Sub</span><span class="chip">PostgreSQL</span><span class="chip">Graph API</span></div>
+        </article>
+
+        <article class="span reveal" style="--c: var(--teal)">
+          <div class="span-meta"><span class="pill" style="--c: var(--teal)">Government procurement</span><span class="pill" style="--c: var(--muted)">Multiple Saudi entities</span></div>
+          <h3>Supplier Relationship Management</h3>
+          <p class="lede">A procurement system for supplier onboarding and approvals, shared across several government organizations.</p>
+          <ul>
+            <li>Implemented OAuth 2.0 single sign-on: authentication flows, access token validation and secure sessions across applications.</li>
+            <li>Integrated SAP OData services for supplier, purchase order and approval data.</li>
+            <li>Supported releases through Jenkins CI/CD and IIS deployments, including post-go-live stabilization.</li>
+          </ul>
+          <div class="chips"><span class="chip">OAuth 2.0</span><span class="chip">SSO</span><span class="chip">SAP OData</span><span class="chip">Jenkins</span><span class="chip">RxJS</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="eyebrow"><span class="dots"><i></i><i></i><i></i></span>Toolkit</div>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill reveal" style="--c: var(--blue)"><h3>Languages</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">Java (foundational)</span></div></div>
+        <div class="skill reveal" style="--c: var(--violet)"><h3>Backend</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">Express.js</span><span class="tag">REST APIs</span><span class="tag">Microservices</span><span class="tag">Redis</span></div></div>
+        <div class="skill reveal" style="--c: var(--amber)"><h3>AWS</h3><div class="tags"><span class="tag">Lambda</span><span class="tag">SQS</span><span class="tag">SNS</span><span class="tag">S3</span><span class="tag">EC2</span><span class="tag">IAM</span><span class="tag">VPC</span><span class="tag">ELB</span><span class="tag">CloudFront</span><span class="tag">Route 53</span></div></div>
+        <div class="skill reveal" style="--c: var(--coral)"><h3>Security</h3><div class="tags"><span class="tag">OAuth 2.0</span><span class="tag">SSO</span><span class="tag">JWT</span><span class="tag">RBAC</span></div></div>
+        <div class="skill reveal" style="--c: var(--teal)"><h3>Networking</h3><div class="tags"><span class="tag">TCP/IP</span><span class="tag">Subnets</span><span class="tag">Network ACLs</span><span class="tag">DNS</span><span class="tag">Load balancing</span></div></div>
+        <div class="skill reveal" style="--c: var(--blue)"><h3>Data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">MySQL</span></div></div>
+        <div class="skill reveal" style="--c: var(--violet)"><h3>Testing</h3><div class="tags"><span class="tag">Jest</span><span class="tag">Supertest</span></div></div>
+        <div class="skill reveal" style="--c: var(--amber)"><h3>Delivery</h3><div class="tags"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Jenkins CI/CD</span><span class="tag">Postman</span><span class="tag">JIRA</span></div></div>
+        <div class="skill reveal" style="--c: var(--coral)"><h3>Frontend</h3><div class="tags"><span class="tag">Angular</span><span class="tag">NgRx</span><span class="tag">RxJS</span><span class="tag">React</span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow"><span class="dots"><i></i><i></i><i></i></span>Credentials</div>
+      <h2>Certification &amp; education</h2>
+      <div class="creds">
+        <div class="cred reveal" style="--c: var(--amber)"><span class="k">Amazon Web Services · 2026</span><b>AWS Certified Solutions Architect – Associate</b><span class="sub">SAA-C03</span></div>
+        <div class="cred reveal" style="--c: var(--violet)"><span class="k">Loyola ICAM College of Engineering and Technology · 2019–2023</span><b>B.E. Computer Science and Engineering</b><span class="sub">CGPA 8.31 / 10</span></div>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact">
+      <div class="eyebrow">Contact</div>
+      <h2>Building messaging, cloud or API platforms? Let's talk.</h2>
+      <div class="contact-row">
+        <span class="email" id="email">manikandanrs2002@gmail.com</span>
+        <button type="button" id="copy-email">Copy email</button>
+        <span class="copied" id="copy-note" aria-live="polite"></span>
+      </div>
+      <div class="contact-row">
+        <a href="https://linkedin.com/in/manikandan0701" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Manikandan2005/" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <footer>Manikandan R · Chennai, Tamil Nadu</footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Copy email */
+  var btn = document.getElementById('copy-email');
+  var note = document.getElementById('copy-note');
+  var email = document.getElementById('email');
+  btn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    var done = function () { note.textContent = 'Copied'; setTimeout(function () { note.textContent = ''; }, 2000); };
+    var fail = function () {
+      var r = document.createRange(); r.selectNodeContents(email);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      note.textContent = 'Selected, press Ctrl+C';
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    } catch (e) { fail(); }
+  });
+
+  /* Count-up numbers (final values are already in the HTML) */
+  if (!reduce) {
+    var nums = document.querySelectorAll('[data-count]');
+    var start = null, dur = 1300;
+    var targets = Array.prototype.map.call(nums, function (el) {
+      return { el: el, to: el.getAttribute('data-count').split(',').map(Number), fmt: el.getAttribute('data-fmt') };
+    });
+    var render = function (t, p) {
+      var s = t.fmt;
+      t.to.forEach(function (v, i) { s = s.replace('{' + i + '}', Math.round(v * p)); });
+      t.el.textContent = s;
+    };
+    var step = function (ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      targets.forEach(function (t) { render(t, e); });
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* Message packets flowing across channel lanes */
+  var canvas = document.getElementById('lanes');
+  var ctx = canvas.getContext && canvas.getContext('2d');
+  if (!ctx) return;
+  var hero = canvas.parentElement;
+  var names = ['--teal', '--blue', '--violet', '--coral', '--amber'];
+  var colors = [], lineColor = '';
+  var w = 0, h = 0, dpr = 1, lanes = [], packets = [];
+
+  function readColors() {
+    var cs = getComputedStyle(document.documentElement);
+    colors = names.map(function (n) { return cs.getPropertyValue(n).trim(); });
+    lineColor = cs.getPropertyValue('--line').trim();
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(5, Math.round(h / 70));
+    lanes = [];
+    for (var i = 0; i < count; i++) lanes.push(40 + i * ((h - 80) / (count - 1)));
+    packets = [];
+    var n = Math.round(w / 55);
+    for (var j = 0; j < n; j++) packets.push(make(Math.random() * w));
+  }
+  function make(x) {
+    return {
+      x: x,
+      lane: Math.floor(Math.random() * lanes.length),
+      v: 0.4 + Math.random() * 1.1,
+      c: Math.floor(Math.random() * colors.length),
+      len: 18 + Math.random() * 46
+    };
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = lineColor;
+    ctx.setLineDash([2, 8]);
+    lanes.forEach(function (y) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); });
+    ctx.setLineDash([]);
+    packets.forEach(function (p) {
+      var y = lanes[p.lane];
+      var g = ctx.createLinearGradient(p.x - p.len, 0, p.x, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, colors[p.c]);
+      ctx.strokeStyle = g; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(p.x - p.len, y); ctx.lineTo(p.x, y); ctx.stroke();
+      ctx.fillStyle = colors[p.c];
+      ctx.beginPath(); ctx.arc(p.x, y, 3, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+  function tick() {
+    if (!document.hidden) {
+      packets.forEach(function (p, i) {
+        p.x += p.v;
+        if (p.x - p.len > w) packets[i] = make(-10);
+      });
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  readColors(); size(); draw();
+  window.addEventListener('resize', function () { size(); draw(); });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onTheme = function () { readColors(); draw(); };
+    if (mq.addEventListener) mq.addEventListener('change', onTheme);
+    new MutationObserver(onTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  if (!reduce) requestAnimationFrame(tick);
+})();
+</script>
+
+</body></html>
